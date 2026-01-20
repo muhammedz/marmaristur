@@ -24,5 +24,20 @@
            class="flex items-center px-6 py-3 hover:bg-gray-800 {{ request()->routeIs('admin.bookings.*') ? 'bg-gray-800 border-l-4 border-blue-500' : '' }}">
             <span>📝 Rezervasyonlar</span>
         </a>
+        
+        <a href="{{ route('admin.pages.index') }}" 
+           class="flex items-center px-6 py-3 hover:bg-gray-800 {{ request()->routeIs('admin.pages.*') ? 'bg-gray-800 border-l-4 border-blue-500' : '' }}">
+            <span>📄 Sayfalar</span>
+        </a>
+        
+        <a href="{{ route('admin.languages.index') }}" 
+           class="flex items-center px-6 py-3 hover:bg-gray-800 {{ request()->routeIs('admin.languages.*') ? 'bg-gray-800 border-l-4 border-blue-500' : '' }}">
+            <span>🌍 Diller</span>
+        </a>
+        
+        <a href="{{ route('admin.settings.index') }}" 
+           class="flex items-center px-6 py-3 hover:bg-gray-800 {{ request()->routeIs('admin.settings.*') ? 'bg-gray-800 border-l-4 border-blue-500' : '' }}">
+            <span>⚙️ Ayarlar</span>
+        </a>
     </nav>
 </aside>

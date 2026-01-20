@@ -40,9 +40,11 @@ if (!function_exists('locale_route')) {
     function locale_route($locale, $model = null) {
         if ($model && method_exists($model, 'slugs')) {
             $slug = get_slug($model, $locale);
-            $type = class_basename($model);
-            $routeName = strtolower($type) . '.show';
-            return route($routeName, ['locale' => $locale, 'slug' => $slug]);
+            if ($slug) {
+                $type = class_basename($model);
+                $routeName = strtolower($type) . '.show';
+                return route($routeName, ['locale' => $locale, 'slug' => $slug]);
+            }
         }
         return url("/{$locale}");
     }

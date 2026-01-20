@@ -24,6 +24,11 @@ Route::prefix('{locale}')
         Route::post('/rezervasyon', [BookingController::class, 'store'])->name('booking.store');
         Route::get('/rezervasyon-onay/{id}', [BookingController::class, 'confirmation'])->name('booking.confirmation');
         Route::get('/sayfa/{slug}', [PageController::class, 'show'])->name('page.show');
+        Route::get('/hakkimizda', [PageController::class, 'about'])->name('about');
+        Route::get('/gizlilik-politikasi', [PageController::class, 'privacy'])->name('privacy');
+        Route::get('/kullanim-kosullari', [PageController::class, 'terms'])->name('terms');
+        Route::get('/iletisim', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact.index');
+        Route::post('/iletisim', [\App\Http\Controllers\Frontend\ContactController::class, 'store'])->name('contact.store');
     });
 
 Route::get('/dashboard', function () {

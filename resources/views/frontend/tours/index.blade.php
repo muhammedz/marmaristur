@@ -73,14 +73,16 @@
                 </select>
             </div>
             
-            @if($tours->count() > 0)
+                @if($tours->count() > 0)
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($tours as $tour)
                         @php
-                            $translation = $tour->translations->first();
+                            $translation = $tour->translations->where('locale', app()->getLocale())->first() 
+                                           ?? $tour->translations->first();
                             $slug = get_slug($tour);
                         @endphp
                         
+                        @if($translation && $slug)
                         <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
                             @if($tour->image)
                                 <img src="{{ asset('storage/' . $tour->image) }}" alt="{{ $translation->name ?? '' }}" 
@@ -116,6 +118,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
                     @endforeach
                 </div>
                 

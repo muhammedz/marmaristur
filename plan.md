@@ -1015,7 +1015,7 @@ marmaris-tours/
 - [x] İstatistik kartları (Dashboard)
 - [ ] Grafik entegrasyonu (Chart.js)
 - [x] Son rezervasyonlar widget'ı
-- [ ] Dil yönetimi (liste, aktif/pasif, varsayılan, sıralama)
+- [x] Dil yönetimi (liste, aktif/pasif, varsayılan, sıralama)
 - [x] **ActivityLog entegrasyonu** - Admin işlemlerini logla
 
 ### FAZA 6: Admin Panel - Kategori Yönetimi (1 gün)
@@ -1025,19 +1025,19 @@ marmaris-tours/
   - [x] **Çeviri tab'ları (TR, EN, DE, RU)** - `<x-translation-tabs>` component kullan
     - name, slug, description
     - meta_title, meta_description
-- [ ] Kategori düzenleme
+- [x] Kategori düzenleme
 - [x] Kategori silme
 - [ ] Sıralama (drag & drop - opsiyonel)
 
 ### FAZA 7: Admin Panel - Tur Yönetimi (2.5 gün)
 - [x] Tur listesi (tablo, arama, filtreleme)
 - [x] Tur ekleme formu
-  - [ ] **Genel bilgiler tab'ı** (süre, özellikler, görsel)
+  - [x] **Genel bilgiler tab'ı** (süre, özellikler, görsel)
   - [ ] **Fiyat yönetimi** (tour_prices tablosu ile)
     - Yetişkin/çocuk/bebek fiyatları
     - Döviz seçimi (TRY, USD, EUR)
     - Sezonluk fiyatlandırma (valid_from, valid_to)
-  - [ ] **Çeviri tab'ları (TR, EN, DE, RU)** - `<x-translation-tabs>` component kullan
+  - [x] **Çeviri tab'ları (TR, EN, DE, RU)** - `<x-translation-tabs>` component kullan
     - Her dil için ayrı tab
     - name
     - **slug (otomatik üretilecek, manuel düzenlenebilir)**
@@ -1049,16 +1049,16 @@ marmaris-tours/
     - **meta_title (zorunlu)**
     - **meta_description (zorunlu)**
     - meta_keywords
-  - [ ] Görsel yükleme (ana + galeri)
+  - [x] Görsel yükleme (ana + galeri)
   - [ ] Müsait günler seçimi (checkbox: Pzt, Sal, Çar...)
-  - [ ] Kategori seçimi
-- [ ] Tur düzenleme (aynı tab yapısı)
+  - [x] Kategori seçimi
+- [x] Tur düzenleme (aynı tab yapısı)
   - [ ] **Slug değişikliğinde uyarı göster**
-  - [ ] **Eski slug için 301 redirect oluştur**
-- [ ] Tur silme (soft delete)
+  - [x] **Eski slug için 301 redirect oluştur**
+- [x] Tur silme (soft delete)
 - [ ] Toplu işlemler (aktif/pasif)
-- [ ] Image upload ve resize (intervention/image)
-- [ ] **SlugService entegrasyonu**
+- [x] Image upload ve resize (intervention/image)
+- [x] **SlugService entegrasyonu**
   - Otomatik slug üretimi
   - Slug validasyonu
   - Slug güncelleme + redirect
@@ -1076,26 +1076,26 @@ Bu component, Tur, Kategori ve Sayfa formlarında tekrar eden çeviri tab'ların
 - [x] Rezervasyon detay modal
 - [x] Durum güncelleme
 - [x] Admin notları
-- [ ] Excel export
+- [x] Excel export
 
 ### FAZA 9: Admin Panel - Sayfa Yönetimi (1 gün)
-- [ ] Sayfa listesi
-- [ ] Sayfa ekleme/düzenleme
-  - [ ] Genel bilgiler (aktif/pasif)
-  - [ ] **Çeviri tab'ları (TR, EN, DE, RU)** - `<x-translation-tabs>` component kullan
+- [x] Sayfa listesi
+- [x] Sayfa ekleme/düzenleme
+  - [x] Genel bilgiler (aktif/pasif)
+  - [x] **Çeviri tab'ları (TR, EN, DE, RU)** - `<x-translation-tabs>` component kullan
     - title, slug
     - content (WYSIWYG - TinyMCE)
     - meta_title, meta_description
 - [ ] WYSIWYG editör entegrasyonu (TinyMCE veya CKEditor)
 
 ### FAZA 10: Admin Panel - Site Ayarları (1 gün)
-- [ ] Genel ayarlar
-- [ ] İletişim bilgileri
-- [ ] Sosyal medya linkleri
+- [x] Genel ayarlar
+- [x] İletişim bilgileri
+- [x] Sosyal medya linkleri
 - [ ] SEO ayarları
 - [ ] Email ayarları
 - [ ] Logo/Favicon yükleme
-- [ ] **WhatsApp ayarları**
+- [x] **WhatsApp ayarları**
   - WhatsApp numara yapılandırması
   - WhatsApp Business API entegrasyonu (opsiyonel)
 
@@ -1113,7 +1113,7 @@ Bu component, Tur, Kategori ve Sayfa formlarında tekrar eden çeviri tab'ların
 - [x] Öne çıkan turlar slider
 - [x] Kategoriler grid
 - [x] Popüler turlar grid
-- [ ] Neden biz? bölümü
+- [x] Neden biz? bölümü
 - [ ] İstatistikler
 - [ ] İletişim bilgileri
 
@@ -1156,26 +1156,26 @@ Bu component, Tur, Kategori ve Sayfa formlarında tekrar eden çeviri tab'ların
 - [x] Form validation (client-side)
 - [x] Form gönderimi (AJAX)
 - [x] Rezervasyon controller
-- [ ] Email bildirimleri
-  - [ ] Müşteriye onay maili
-  - [ ] Admin'e bildirim maili
+- [x] Email bildirimleri
+  - [x] Müşteriye onay maili
+  - [x] Admin'e bildirim maili
 - [ ] **WhatsApp bildirimi** (opsiyonel - Business API ile)
 - [x] Rezervasyon onay sayfası
 
 ### FAZA 16: Frontend - Diğer Sayfalar (1 gün)
-- [ ] Hakkımızda sayfası
-- [ ] İletişim sayfası
-  - [ ] İletişim formu
-  - [ ] Google Maps entegrasyonu
-  - [ ] WhatsApp butonu (wa.me link)
-- [ ] Gizlilik Politikası
-- [ ] Kullanım Koşulları
-- [ ] 404 sayfası (çok dilli)
+- [x] Hakkımızda sayfası
+- [x] İletişim sayfası
+  - [x] İletişim formu
+  - [x] Google Maps entegrasyonu
+  - [x] WhatsApp butonu (wa.me link)
+- [x] Gizlilik Politikası
+- [x] Kullanım Koşulları
+- [x] 404 sayfası (çok dilli)
 
 ### FAZA 17: SEO ve Optimizasyon (1 gün)
-- [ ] Meta tag'ler (her sayfa)
-- [ ] Sitemap.xml (çok dilli)
-- [ ] robots.txt
+- [x] Meta tag'ler (her sayfa)
+- [x] Sitemap.xml (çok dilli)
+- [x] robots.txt
 - [ ] Image optimization (WebP)
 - [ ] Lazy loading
 - [ ] Page speed optimization

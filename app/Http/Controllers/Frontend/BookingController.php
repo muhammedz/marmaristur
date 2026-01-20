@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Tour;
 use App\Models\Language;
+use App\Mail\BookingConfirmation;
+use App\Mail\NewBookingNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class BookingController extends Controller
 {
@@ -37,6 +40,20 @@ class BookingController extends Controller
         $validated['booking_status'] = 'pending';
         
         $booking = Booking::create($validated);
+        
+        // Müşteriye onay maili gönder
+        try {
+            Mail::to($booking->customer_email)->send(new BookingConfirmation($booking));
+        } catch (\Exception $e) {
+            \Log::error('Booking confirmation email failed: ' . $e->getMessage());
+        }
+        
+        // Admin'e bildirim maili gönder
+        try {
+            Mail::to('admin@marmaristours.com')->send(new NewBookingNotification($booking));
+        } catch (\Exception $e) {
+            \Log::error('Admin notification email failed: ' . $e->getMessage());
+        }
         
         return redirect()->route('booking.confirmation', ['locale' => $locale, 'id' => $booking->id])
             ->with('success', __('messages.booking_success'));

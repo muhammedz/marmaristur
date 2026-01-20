@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Exports\BookingsExport;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -48,5 +49,27 @@ class BookingController extends Controller
         
         return redirect()->route('admin.bookings.show', $booking)
             ->with('success', 'Rezervasyon güncellendi.');
+    }
+    
+    public function export(Request $request)
+    {
+        $query = Booking::with(['tour.translations', 'language']);
+        
+        if ($request->has('status')) {
+            $query->where('booking_status', $request->status);
+        }
+        
+        if ($request->has('date_from')) {
+            $query->whereDate('booking_date', '>=', $request->date_from);
+        }
+        
+        if ($request->has('date_to')) {
+            $query->whereDate('booking_date', '<=', $request->date_to);
+        }
+        
+        $bookings = $query->orderBy('created_at', 'desc')->get();
+        
+        $export = new BookingsExport($bookings);
+        return $export->export();
     }
 }

@@ -4,7 +4,7 @@
 @section('page-title', 'Rezervasyonlar')
 
 @section('content')
-<div class="mb-6">
+<div class="mb-6 flex justify-between items-center">
     <form method="GET" class="flex gap-4">
         <select name="status" class="px-4 py-2 border rounded-lg">
             <option value="">Tüm Durumlar</option>
@@ -31,6 +31,12 @@
             </a>
         @endif
     </form>
+    
+    <a href="{{ route('admin.bookings.export', request()->all()) }}" 
+       class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg inline-flex items-center">
+        <i class="fas fa-file-excel mr-2"></i>
+        Excel'e Aktar
+    </a>
 </div>
 
 <div class="bg-white rounded-lg shadow overflow-hidden">
