@@ -2,6 +2,19 @@
 
 ## 📅 23 Ocak 2026 - Oturum Güncellemeleri
 
+### ✅ Login Sayfası Yeniden Tasarlandı
+- **Dosya:** `resources/views/auth/login.blade.php`
+- **Özellikler:**
+  - Animasyonlu gradient arka plan (mavi-mor geçişli)
+  - Glassmorphism efektli login kartı
+  - Floating dekoratif ikonlar (şemsiye, gemi, güneş)
+  - Şifre göster/gizle butonu
+  - Modern input tasarımı (rounded-xl, focus efektleri)
+  - Gradient giriş butonu (hover animasyonu)
+  - Responsive tasarım
+  - Türkçe arayüz
+  - Hata mesajları için özel stil
+
 ### ✅ Dil Değiştirici Hatası Düzeltildi
 - **Sorun:** Tur detay sayfasında dil değiştirilince `/en/tr/tur/slug` gibi hatalı URL oluşuyordu
 - **Çözüm:** `resources/views/frontend/layouts/header.blade.php` dosyasındaki dil değiştirici güncellendi
