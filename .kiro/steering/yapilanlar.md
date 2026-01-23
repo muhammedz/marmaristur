@@ -2,18 +2,19 @@
 
 ## 📅 23 Ocak 2026 - Oturum Güncellemeleri
 
-### ✅ Login Sayfası Yeniden Tasarlandı
+### ✅ Login Sayfası Kurumsal Tasarım (v2)
 - **Dosya:** `resources/views/auth/login.blade.php`
+- **Tasarım:** Koyu temalı, iki kolonlu modern kurumsal tasarım
 - **Özellikler:**
-  - Animasyonlu gradient arka plan (mavi-mor geçişli)
-  - Glassmorphism efektli login kartı
-  - Floating dekoratif ikonlar (şemsiye, gemi, güneş)
-  - Şifre göster/gizle butonu
-  - Modern input tasarımı (rounded-xl, focus efektleri)
-  - Gradient giriş butonu (hover animasyonu)
-  - Responsive tasarım
+  - Sol kolon: Marmaris plaj görseli, logo, slogan
+  - Sağ kolon: Login formu
+  - Koyu tema (dark-800, dark-900 tonları)
+  - Mor accent rengi (#7c3aed)
+  - Inter font ailesi
+  - Şifre göster/gizle butonu (SVG ikonlar)
+  - "Siteye Dön" butonu
+  - Responsive tasarım (mobilde tek kolon)
   - Türkçe arayüz
-  - Hata mesajları için özel stil
 
 ### ✅ Dil Değiştirici Hatası Düzeltildi
 - **Sorun:** Tur detay sayfasında dil değiştirilince `/en/tr/tur/slug` gibi hatalı URL oluşuyordu

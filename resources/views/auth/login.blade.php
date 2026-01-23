@@ -8,214 +8,205 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Google Fonts - Poppins -->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        /* Animasyonlu gradient arka plan */
-        .animated-bg {
-            background: linear-gradient(-45deg, #0066CC, #667eea, #764ba2, #0066CC);
-            background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        /* Floating animasyonu */
-        .float {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        /* Input focus efekti */
-        .input-focus:focus {
-            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
-        }
-        
-        /* Buton hover efekti */
-        .btn-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .btn-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 102, 204, 0.3);
-        }
-        
-        /* Glassmorphism efekti */
-        .glass {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
+        * { font-family: 'Inter', sans-serif; }
     </style>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0f0f1a',
+                            800: '#1a1a2e',
+                            700: '#252540',
+                            600: '#2d2d4a',
+                        },
+                        accent: '#7c3aed'
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="animated-bg min-h-screen flex items-center justify-center p-4">
+<body class="bg-gray-600 min-h-screen flex items-center justify-center p-4">
     
-    <!-- Dekoratif elementler -->
-    <div class="absolute top-10 left-10 text-white/20 text-9xl float">
-        <i class="fas fa-umbrella-beach"></i>
-    </div>
-    <div class="absolute bottom-10 right-10 text-white/20 text-8xl float" style="animation-delay: -3s;">
-        <i class="fas fa-ship"></i>
-    </div>
-    <div class="absolute top-1/4 right-1/4 text-white/10 text-6xl float" style="animation-delay: -1.5s;">
-        <i class="fas fa-sun"></i>
-    </div>
-    
-    <!-- Login kartı -->
-    <div class="glass rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+    <!-- Ana Container -->
+    <div class="bg-dark-800 rounded-3xl shadow-2xl overflow-hidden flex w-full max-w-5xl">
         
-        <!-- Üst kısım - Logo ve başlık -->
-        <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-center">
-            <div class="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-4">
-                <i class="fas fa-umbrella-beach text-white text-4xl"></i>
+        <!-- Sol Taraf - Görsel ve Slogan -->
+        <div class="hidden lg:flex lg:w-1/2 bg-dark-900 p-8 flex-col justify-between relative">
+            
+            <!-- Logo ve Siteye Dön -->
+            <div class="flex items-center justify-between">
+                <div class="text-white text-2xl font-bold tracking-wider">
+                    MARMARIS
+                </div>
+                <a href="{{ url('/') }}" class="flex items-center gap-2 text-sm text-gray-300 border border-gray-600 rounded-full px-4 py-2 hover:bg-dark-700 transition">
+                    Siteye Dön
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
             </div>
-            <h1 class="text-2xl font-bold text-white">Marmaris Tours</h1>
-            <p class="text-white/80 text-sm mt-1">Admin Panel</p>
+            
+            <!-- Görsel -->
+            <div class="flex-1 flex items-center justify-center py-8">
+                <div class="relative w-full max-w-sm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=800&fit=crop" 
+                        alt="Marmaris Beach" 
+                        class="rounded-2xl shadow-2xl w-full h-80 object-cover"
+                    >
+                    <!-- Gradient overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-purple-900/50 to-transparent rounded-2xl"></div>
+                </div>
+            </div>
+            
+            <!-- Slogan -->
+            <div class="text-center">
+                <h2 class="text-white text-2xl font-light mb-2">Unutulmaz Anlar,</h2>
+                <h2 class="text-white text-2xl font-semibold">Eşsiz Deneyimler</h2>
+                
+                <!-- Dots indicator -->
+                <div class="flex justify-center gap-2 mt-6">
+                    <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                    <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                    <span class="w-6 h-2 bg-accent rounded-full"></span>
+                </div>
+            </div>
         </div>
         
-        <!-- Form kısmı -->
-        <div class="p-8">
+        <!-- Sağ Taraf - Login Form -->
+        <div class="w-full lg:w-1/2 p-8 md:p-12">
             
-            <!-- Hata mesajları -->
+            <!-- Başlık -->
+            <div class="mb-8">
+                <h1 class="text-white text-3xl font-semibold mb-2">Hoş Geldiniz</h1>
+                <p class="text-gray-400">Admin paneline giriş yapın</p>
+            </div>
+            
+            <!-- Hata Mesajları -->
             @if ($errors->any())
-                <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg mb-6">
-                    <div class="flex items-center">
-                        <i class="fas fa-exclamation-circle mr-2"></i>
-                        <span class="text-sm">{{ $errors->first() }}</span>
-                    </div>
+                <div class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                    {{ $errors->first() }}
                 </div>
             @endif
             
-            <!-- Session Status -->
             @if (session('status'))
-                <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 rounded-lg mb-6">
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle mr-2"></i>
-                        <span class="text-sm">{{ session('status') }}</span>
-                    </div>
+                <div class="bg-green-500/10 border border-green-500/50 text-green-400 px-4 py-3 rounded-lg mb-6 text-sm">
+                    {{ session('status') }}
                 </div>
             @endif
             
-            <form method="POST" action="{{ route('login') }}">
+            <!-- Form -->
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
                 @csrf
                 
-                <!-- Email alanı -->
-                <div class="mb-5">
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-envelope mr-2 text-blue-600"></i>E-posta Adresi
-                    </label>
+                <!-- Email -->
+                <div>
                     <input 
                         type="email" 
-                        id="email" 
                         name="email" 
                         value="{{ old('email') }}"
-                        required 
+                        placeholder="E-posta"
+                        required
                         autofocus
-                        autocomplete="username"
-                        placeholder="admin@marmaristours.com"
-                        class="input-focus w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-all"
+                        class="w-full bg-dark-700 border border-dark-600 text-white placeholder-gray-500 rounded-lg px-4 py-3.5 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"
                     >
                 </div>
                 
-                <!-- Şifre alanı -->
-                <div class="mb-5">
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-lock mr-2 text-blue-600"></i>Şifre
-                    </label>
-                    <div class="relative">
-                        <input 
-                            type="password" 
-                            id="password" 
-                            name="password" 
-                            required
-                            autocomplete="current-password"
-                            placeholder="••••••••"
-                            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-all pr-12"
-                        >
-                        <!-- Şifre göster/gizle butonu -->
-                        <button 
-                            type="button" 
-                            onclick="togglePassword()"
-                            class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
-                        >
-                            <i class="fas fa-eye" id="toggleIcon"></i>
-                        </button>
-                    </div>
+                <!-- Password -->
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        name="password" 
+                        id="password"
+                        placeholder="Şifre"
+                        required
+                        class="w-full bg-dark-700 border border-dark-600 text-white placeholder-gray-500 rounded-lg px-4 py-3.5 pr-12 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"
+                    >
+                    <button 
+                        type="button" 
+                        onclick="togglePassword()"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition"
+                    >
+                        <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </button>
                 </div>
                 
-                <!-- Beni hatırla ve şifremi unuttum -->
-                <div class="flex items-center justify-between mb-6">
-                    <label class="flex items-center cursor-pointer">
-                        <input 
-                            type="checkbox" 
-                            name="remember" 
-                            id="remember_me"
-                            class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                        >
-                        <span class="ml-2 text-sm text-gray-600">Beni hatırla</span>
-                    </label>
-                    
-                    @if (Route::has('password.request'))
-                        <a href="{{ route('password.request') }}" class="text-sm text-blue-600 hover:text-blue-800 transition">
-                            Şifremi unuttum
-                        </a>
-                    @endif
+                <!-- Remember Me -->
+                <div class="flex items-center">
+                    <input 
+                        type="checkbox" 
+                        name="remember" 
+                        id="remember"
+                        class="w-4 h-4 bg-dark-700 border-dark-600 rounded text-accent focus:ring-accent focus:ring-offset-0"
+                    >
+                    <label for="remember" class="ml-2 text-gray-400 text-sm">Beni hatırla</label>
                 </div>
                 
-                <!-- Giriş butonu -->
+                <!-- Submit Button -->
                 <button 
                     type="submit" 
-                    class="btn-hover w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold text-lg"
+                    class="w-full bg-accent hover:bg-purple-600 text-white font-medium py-3.5 rounded-lg transition duration-200"
                 >
-                    <i class="fas fa-sign-in-alt mr-2"></i>Giriş Yap
+                    Giriş Yap
                 </button>
             </form>
             
-            <!-- Alt bilgi -->
-            <div class="mt-8 pt-6 border-t border-gray-200 text-center">
-                <p class="text-sm text-gray-500">
-                    <i class="fas fa-shield-alt mr-1"></i>
-                    Güvenli bağlantı ile korunmaktadır
+            <!-- Divider -->
+            <div class="flex items-center my-8">
+                <div class="flex-1 border-t border-dark-600"></div>
+                <span class="px-4 text-gray-500 text-sm">veya</span>
+                <div class="flex-1 border-t border-dark-600"></div>
+            </div>
+            
+            <!-- Şifremi Unuttum -->
+            <div class="text-center">
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}" class="text-gray-400 hover:text-accent text-sm transition">
+                        Şifrenizi mi unuttunuz?
+                    </a>
+                @endif
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-12 pt-6 border-t border-dark-600 text-center">
+                <p class="text-gray-500 text-xs">
+                    &copy; {{ date('Y') }} Marmaris Tours. Tüm hakları saklıdır.
                 </p>
             </div>
         </div>
     </div>
     
-    <!-- Footer -->
-    <div class="absolute bottom-4 text-center text-white/60 text-sm">
-        &copy; {{ date('Y') }} Marmaris Tours. Tüm hakları saklıdır.
-    </div>
-    
-    <!-- Şifre göster/gizle script -->
+    <!-- Password Toggle Script -->
     <script>
         function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            const toggleIcon = document.getElementById('toggleIcon');
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
             
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleIcon.classList.remove('fa-eye');
-                toggleIcon.classList.add('fa-eye-slash');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                `;
             } else {
-                passwordInput.type = 'password';
-                toggleIcon.classList.remove('fa-eye-slash');
-                toggleIcon.classList.add('fa-eye');
+                input.type = 'password';
+                icon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                `;
             }
         }
     </script>
